@@ -1,26 +1,158 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy: #1e3a8a;
+  --blue: #2563eb;
+  --yellow: #facc15;
+  --green: #16a34a;
+  --red: #e11d48;
+  --card: rgba(255, 255, 255, 0.85);
+  --card-solid: #ffffff;
+  --background: #f0f4ff;
+  --foreground: #1e3a8a;
+  --text-heading: #1e3a8a;
+  --text-body: #1e3a8a;
+  --text-muted: rgba(30, 58, 138, 0.8);
+  --border-color: #1e3a8a;
+  --input-bg: #ffffff;
+  --input-text: #1e3a8a;
+  --surface-soft: #f7f9ff;
+}
+
+html[data-theme="dark"] {
+  --card: rgba(15, 27, 61, 0.9);
+  --card-solid: #0f1b3d;
+  --background: #0a1430;
+  --foreground: #eef3ff;
+  --text-heading: #eef3ff;
+  --text-body: #e5ecff;
+  --text-muted: rgba(229, 236, 255, 0.82);
+  --border-color: #93a8d6;
+  --input-bg: #13224d;
+  --input-text: #eef3ff;
+  --surface-soft: rgba(19, 34, 77, 0.9);
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--navy);
+  --color-blue: var(--blue);
+  --color-yellow: var(--yellow);
+  --color-green: var(--green);
+  --color-red: var(--red);
+  --color-card: var(--card);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  margin: 0;
+}
+
+html[data-theme="dark"] .text-navy { color: var(--text-heading) !important; }
+html[data-theme="dark"] [class*="text-navy/"] { color: var(--text-muted) !important; }
+html[data-theme="dark"] .bg-white { background-color: var(--card) !important; }
+html[data-theme="dark"] [class*="bg-white/"] { background-color: var(--card) !important; }
+html[data-theme="dark"] .border-navy { border-color: var(--border-color) !important; }
+html[data-theme="dark"] [class*="border-navy/"] { border-color: color-mix(in srgb, var(--border-color) 35%, transparent) !important; }
+html[data-theme="dark"] .bg-\[\#f7f9ff\] { background-color: var(--surface-soft) !important; }
+html[data-theme="dark"] .bg-\[\#eef4ff\] { background-color: rgba(37,99,235,0.15) !important; }
+html[data-theme="dark"] input, html[data-theme="dark"] textarea { background-color: var(--input-bg); color: var(--input-text); }
+
+
+/* Image overlays */
+.image-overlay { background: rgba(240,244,255,0.7); }
+html[data-theme="dark"] .image-overlay { background: rgba(15,27,61,0.55); }
+html[data-theme="dark"] .dark-overlay-about { background-color: rgba(15,27,61,0.55) !important; }
+
+/* Range slider (AccountPanel) */
+.statix-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+.statix-slider:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+.statix-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #dbe5ff;
+  border: 1px solid #bfd0ff;
+}
+.statix-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #2563eb;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #1e3a8a;
+  margin-top: -9px;
+}
+.statix-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #dbe5ff;
+  border: 1px solid #bfd0ff;
+}
+.statix-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #2563eb;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #1e3a8a;
+}
+
+/* Button press animation: scale 0.96, 80ms */
+.press-anim {
+  transition: transform 80ms ease, filter 80ms ease;
+}
+
+.press-anim:active {
+  transform: scale(0.96);
+}
+
+.press-anim:disabled {
+  transform: none;
+}
+
+/* Page enter animation: translate up 12px, fade in, 250ms */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-enter 250ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press-anim,
+  .page-enter,
+  .rotate-phone {
+    animation: none !important;
+    transition: none !important;
+  }
 }
